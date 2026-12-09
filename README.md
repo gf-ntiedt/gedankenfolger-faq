@@ -173,7 +173,7 @@ vendor/bin/typo3 upgrade:run gedankenfolgerFaqFilterCategoryTranslationMigration
 <h4>Behavior and accessibility</h4>
 <ul>
   <li>Markup uses native <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> for accessible accordion behavior.</li>
-  <li>Deep-linking via hash (<code>#faq-{uid}</code>) opens the targeted item and, when single-open-only is enabled, closes siblings within the same component.</li>
+  <li>Deep-linking via hash (<code>#faq-{uid}</code>) scrolls to the targeted item. In layout 0 it also opens the item and, when single-open-only is enabled, closes siblings within the same component. In layout 100 the item is only scrolled to, not expanded. When a FAQ is listed in several category groups, the first occurrence is the target.</li>
   <li>JavaScript is lightweight and instance-scoped via data attributes on the wrapper: <code>data-open-first</code>, <code>data-open-single-only</code>, and <code>data-faq-parameter</code>.</li>
 </ul>
 
