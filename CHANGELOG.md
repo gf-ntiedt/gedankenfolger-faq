@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.7.4] - 2026-12-09
+
+### Documentation
+
+- **js:** Clarify per layout behavior of handleFaqHash in its JSDoc (1246ec6)
+
+- Clarify hash deep-linking behavior per layout in README (Refs #11) (bd05cf3)
+
+
+### Fixed
+
+- **js:** Add missing class dot to the accordion item selector in handleFaqHash (31db158)
+
+- **js:** Return early in handleFaqHash when the item has no component root (258ce6e)
+
+- **js:** Find the hash target of category-grouped items in layout 100 (41930ca)
+
+
 ## [14.7.3] - 2026-10-13
 
 ### Fixed
