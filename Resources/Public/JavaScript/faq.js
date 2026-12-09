@@ -1,8 +1,9 @@
 (() => {
   /**
-   * Handle deep-linking via hash (#faq-<uid>) for <details> items.
-   * If the targeted FAQ lives within a component root that has data-open-single-only="1",
-   * close sibling items within the same root before opening the target.
+   * Handle deep-linking via hash (#faq-<uid>).
+   * Layout 0 (<details> items): open the targeted item; if its component root has
+   * data-open-single-only="1", close sibling items within the same root first.
+   * Layout 100 (Bootstrap collapse): only scroll to the targeted item, it is not expanded.
    * Items grouped by category in layout 100 carry the id "catgroup-<category>-faq-item<uid>"
    * (a FAQ can be in several categories, so a plain "faq-item<uid>" id would be duplicated);
    * the first such item is used as the target when no plain id exists.
