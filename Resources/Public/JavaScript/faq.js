@@ -17,10 +17,12 @@
     if (!item) return;
 
     const root = item.closest('.' + rootName);
+    if (!root) return;
+
     const layout = root.getAttribute('data-layout') ? root.getAttribute('data-layout') : 0;
 
     if (layout === '0') {
-      if (root && root.getAttribute('data-open-single-only') === '1') {
+      if (root.getAttribute('data-open-single-only') === '1') {
         root.querySelectorAll('.' + rootName + '__accordionitem').forEach(el => {
           if (el !== item && el.open) el.open = false;
         });
