@@ -3,6 +3,9 @@
    * Handle deep-linking via hash (#faq-<uid>) for <details> items.
    * If the targeted FAQ lives within a component root that has data-open-single-only="1",
    * close sibling items within the same root before opening the target.
+   * Items grouped by category in layout 100 carry the id "catgroup-<category>-faq-item<uid>"
+   * (a FAQ can be in several categories, so a plain "faq-item<uid>" id would be duplicated);
+   * the first such item is used as the target when no plain id exists.
    */
   const handleFaqHash = () => {
     const hash = window.location.hash;
@@ -13,7 +16,8 @@
     if (!rootName) return;
 
     const faqId = match[1];
-    const item = document.getElementById(`faq-item${faqId}`);
+    const item = document.getElementById(`faq-item${faqId}`)
+      || document.querySelector(`[id$="-faq-item${faqId}"]`);
     if (!item) return;
 
     const root = item.closest('.' + rootName);
