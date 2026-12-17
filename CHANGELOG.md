@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [13.14.0] - 2026-12-17
+
+### Documentation
+
+- State that classic template constants take precedence over site settings for the stylesheet (fc4b39e)
+
+
+### Fixed
+
+- **deps:** Make ws_scss optional and fall back to the precompiled CSS (7c6fb66)
+
+- **typoscript:** Load the FAQ stylesheet with classic static templates (466b92c)
+
+
+### Miscellaneous
+
+- Remove leftover tsconfig.json of the removed Playwright test setup (b9f25f9)
+
+
 ## [13.13.4] - 2026-12-09
 
 ### Documentation
