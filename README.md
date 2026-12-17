@@ -116,7 +116,7 @@ To load no default stylesheet at all (for example because your sitepackage ships
 
 > **Upgrade note:** the compiled CSS is not written into `Resources/Public/Css/faq.css` anymore, `ws_scss` stores it in `typo3temp/assets/css/`. If you include `faq.css` yourself, you get the default colors.
 
-> **Upgrade note:** installations using the Classic Static Template now evaluate the constants `faq.css.default` and `faq.scss.default`. Before, these constants were ignored and only site settings counted. If you added the FAQ styles yourself, set both constants to `0` to avoid loading them twice.
+> **Upgrade note:** installations using the Classic Static Template evaluate the constants `faq.css.default` and `faq.scss.default` again, and they take precedence over the site settings, like all other FAQ constants. In versions 13.11.1 to 13.13.4 these constants were ignored. If you load the FAQ styles yourself or switched them off in the site settings, set both constants to `0`.
 
 > **Upgrade note:** in versions 13.11.1 to 13.13.1 the Site Set included no stylesheet at all because of a faulty condition. Since 13.13.2 these settings take effect again, so the default stylesheet is loaded once more. If you added the FAQ styles yourself in the meantime, set both settings to `0` to avoid loading them twice.
 
