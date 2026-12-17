@@ -100,9 +100,21 @@ For installations without Site Sets, include the static template in your TypoScr
 
 <h4>3. SCSS compilation</h4>
 
-`ws_scss` is bundled as a dependency and compiles `Resources/Public/Scss/faq.scss` automatically.
-To use the pre-compiled CSS instead, set `faq.scss.default = 0` and `faq.css.default = 1`.
+SCSS compilation is optional. The extension ships a pre-compiled stylesheet and works without it.
+
+To apply your own colors and font from the settings, install `ws_scss`, which compiles `Resources/Public/Scss/faq.scss`:
+
+```bash
+composer require wapplersystems/ws-scss
+```
+
+Without `ws_scss` the pre-compiled CSS with the default values is loaded, even if `faq.scss.default = 1`.
+To use the pre-compiled CSS although `ws_scss` is installed, set `faq.scss.default = 0` and `faq.css.default = 1`.
 To load no default stylesheet at all (for example because your sitepackage ships its own FAQ styles), set both `faq.scss.default` and `faq.css.default` to `0`.
+
+> **Upgrade note:** `ws_scss` is not installed automatically anymore. If you got it only through this extension, Composer removes it on the next update: your own FAQ colors and font are no longer applied, and any other SCSS on your site that relied on this installation is not compiled anymore. Run `composer require wapplersystems/ws-scss` to keep them.
+
+> **Upgrade note:** the compiled CSS is not written into `Resources/Public/Css/faq.css` anymore, `ws_scss` stores it in `typo3temp/assets/css/`. If you include `faq.css` yourself, you get the default colors.
 
 > **Upgrade note:** in versions 13.11.1 to 13.13.1 the Site Set included no stylesheet at all because of a faulty condition. Since 13.13.2 these settings take effect again, so the default stylesheet is loaded once more. If you added the FAQ styles yourself in the meantime, set both settings to `0` to avoid loading them twice.
 
@@ -188,7 +200,7 @@ All settings can be configured via Site Set settings (recommended) or the TypoSc
 | `faq.parameterName` | `faq` | URL parameter name used for deep-linking |
 | `faq.schemaEnabled` | `1` | Output schema.org FAQPage markup |
 | `faq.css.default` | `1` | Load pre-compiled default CSS |
-| `faq.scss.default` | `1` | Load and compile default SCSS via ws_scss |
+| `faq.scss.default` | `1` | Load and compile default SCSS if ws_scss is installed, otherwise load the pre-compiled CSS |
 | `faq.color.default` | `#ffffff` | Default text color |
 | `faq.bgcolor.default` | `#2f3b4a` | Default background color |
 | `faq.color.primary` | `#000000` | Primary text color |
