@@ -8,15 +8,15 @@ page {
   }
 }
 
-[traverse(site('configuration'), 'settings/faq/css/default') == true && traverse(site('configuration'), 'settings/faq/scss/default') == false]
+# Precompiled CSS: chosen explicitly, or as fallback when SCSS is requested but ws_scss is not installed
+[(traverse(site('configuration'), 'settings/faq/css/default') == true && traverse(site('configuration'), 'settings/faq/scss/default') == false) || (traverse(site('configuration'), 'settings/faq/scss/default') == true && !feature('gedankenfolgerFaq.wsScss'))]
 page.includeCSS {
   gedankenfolger_faq = EXT:gedankenfolger_faq/Resources/Public/Css/faq.css
 }
 [global]
 
-[traverse(site('configuration'), 'settings/faq/scss/default') == true]
+[traverse(site('configuration'), 'settings/faq/scss/default') == true && feature('gedankenfolgerFaq.wsScss')]
 page.includeCSS {
   gedankenfolger_faq = EXT:gedankenfolger_faq/Resources/Public/Scss/faq.scss
-  gedankenfolger_faq.outputfile = EXT:gedankenfolger_faq/Resources/Public/Css/faq.css
 }
 [global]

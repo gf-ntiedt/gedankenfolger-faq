@@ -18,10 +18,11 @@ $EM_CONF[$_EXTKEY] = [
         'depends' => [
             'typo3' => '14.3.0-14.99.99',
             'content_blocks' => '2.0.0-2.99.99',
-            'ws_scss' => '14.0.0-14.99.99',
             'schema' => '4.0.0-4.99.99',
         ],
         'conflicts' => [],
-        'suggests' => [],
+        'suggests' => [
+            'ws_scss' => '14.0.0-14.99.99',
+        ],
     ],
 ];

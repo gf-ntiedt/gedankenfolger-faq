@@ -17,8 +17,10 @@
     "require": {
         "typo3/cms-core": "^14.3",
         "friendsoftypo3/content-blocks": "^2.0",
-        "brotkrueml/schema": "^4.0",
-        "wapplersystems/ws-scss": "^14.0"
+        "brotkrueml/schema": "^4.0"
+    },
+    "suggest": {
+        "wapplersystems/ws-scss": "Compiles the FAQ SCSS with the colors and font from the site settings (^14.0)"
     },
     "autoload": {
         "psr-4": {
