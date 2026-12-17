@@ -8,14 +8,17 @@ page {
   }
 }
 
+# Constants cover both Site Set settings and classic static templates.
+# Keep the quotes: a disabled boolean setting is substituted as an empty string.
+
 # Precompiled CSS: chosen explicitly, or as fallback when SCSS is requested but ws_scss is not installed
-[(traverse(site('configuration'), 'settings/faq/css/default') == true && traverse(site('configuration'), 'settings/faq/scss/default') == false) || (traverse(site('configuration'), 'settings/faq/scss/default') == true && !feature('gedankenfolgerFaq.wsScss'))]
+[("{$faq.css.default}" == "1" && "{$faq.scss.default}" != "1") || ("{$faq.scss.default}" == "1" && !feature('gedankenfolgerFaq.wsScss'))]
 page.includeCSS {
   gedankenfolger_faq = EXT:gedankenfolger_faq/Resources/Public/Css/faq.css
 }
 [global]
 
-[traverse(site('configuration'), 'settings/faq/scss/default') == true && feature('gedankenfolgerFaq.wsScss')]
+["{$faq.scss.default}" == "1" && feature('gedankenfolgerFaq.wsScss')]
 page.includeCSS {
   gedankenfolger_faq = EXT:gedankenfolger_faq/Resources/Public/Scss/faq.scss
 }
