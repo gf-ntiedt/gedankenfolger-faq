@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.8.0] - 2026-12-17
+
+### Fixed
+
+- **deps:** Make ws_scss optional and fall back to the precompiled CSS (676cb21)
+
+- **typoscript:** Load the FAQ stylesheet with classic static templates (244de09)
+
+
+### Miscellaneous
+
+- Remove leftover tsconfig.json of the removed Playwright test setup (0b5df38)
+
+
 ## [14.7.4] - 2026-12-09
 
 ### Documentation
